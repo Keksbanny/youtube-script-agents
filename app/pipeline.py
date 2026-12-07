@@ -8,5 +8,5 @@ def run(transcript: str, topic: str, options: RunOptions, visual_notes: str = ""
     analysis = AnalystAgent().run(transcript, visual_notes if options.analyze_visuals else "")
     competitor = CompetitorAgent().run(competitor_snapshot or {})
     trends = TrendService().suggest(topic, competitor) if options.search_trends else []
-    selected_topic = trends[0]["title"] if trends else topic
-    return {"analysis": analysis, "competitor": competitor, "trends": trends, "script": WriterAgent().run(analysis, selected_topic, options.language, options.target_minutes)}
+    return {"analysis": analysis, "competitor": competitor, "trends": trends, "script": WriterAgent().run(analysis, topic, options.language, options.target_minutes)}
+
