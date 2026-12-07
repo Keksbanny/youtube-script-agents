@@ -21,6 +21,9 @@ class CompetitorAgent:
 
     @staticmethod
     def _sentiment(comments: list[str]) -> dict:
-        positive = sum(word in "спасибо нравится полезно круто" for word in comments)
-        negative = sum(word in "плохо скучно обман" for word in comments)
+        positive_words = {"спасибо", "нравится", "полезно", "круто", "отлично"}
+        negative_words = {"плохо", "скучно", "обман", "ошибка", "неправда"}
+        positive = sum(any(word in text.lower() for word in positive_words) for text in comments)
+        negative = sum(any(word in text.lower() for word in negative_words) for text in comments)
         return {"positive_signals": positive, "negative_signals": negative, "sample_size": len(comments)}
+
