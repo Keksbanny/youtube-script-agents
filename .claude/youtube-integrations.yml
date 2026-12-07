@@ -6,6 +6,12 @@ policy:
   require_human_topic_choice: true
   never_publish_or_modify_accounts: true
 sources:
+  - id: youtube-intelligence-scripts
+    repository: https://github.com/kamilskicki/scripts
+    kind: reference-tool
+    route_to: [youtube-monitor, youtube-competitor, youtube-trends]
+    capabilities: [rss-monitoring, transcript-retrieval, key-moments, digest, retry-policy, local-state]
+    status: "используются проверенные методики; внешний код не запускается автоматически"
   - id: social-media-research-skills
     repository: https://github.com/ScrapeCreators/social-media-research-skills
     kind: agent-skills
