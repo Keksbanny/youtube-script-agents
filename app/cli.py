@@ -62,12 +62,13 @@ def main() -> None:
         transcript, topic, options, video_url=video_url,
         own_channel_url=own_channel_url, research_only=args.research_only,
     )
-    Path("new_script.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path = "research_data.json" if args.research_only else "new_script.json"
+    Path(output_path).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     status = result["pipeline_status"]
     print("\nСбор данных завершён.")
     print(f"Каналы-конкуренты: найдено {status['competitor_channels_found']}, собрано {status['competitor_channels_collected']}; комментарии: {status['comments_collected']}; тренды: {status['trend_research']}; визуальный анализ: {status['visual_analysis']}.")
     if args.research_only:
-        print("Исследовательские данные и отчёты сохранены в reports/. Передайте их агентам Claude Code для синтеза и сценария.")
+        print("Исследовательские данные сохранены в research_data.json и reports/. Передайте отчёты агентам Claude Code для синтеза и сценария.")
     else:
         print("Сценарий и отчёты сохранены в new_script.json и папке reports/.")
 

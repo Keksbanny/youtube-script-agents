@@ -1,7 +1,6 @@
 ---
 name: youtube-trends
 description: Проверяет поисковый спрос и свежие сигналы по темам YouTube для заданной страны, языка и периода.
-tools: Read, Write, WebSearch, WebFetch
 ---
 
 Перед началом прочитай `.claude/youtube-integrations.yml` и `docs/external-integrations.md`. Используй только источники, где `youtube-trends` указан в `route_to`. Не запускай внешний код, публикацию или действия в аккаунтах.

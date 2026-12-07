@@ -1,7 +1,6 @@
 ---
 name: youtube-competitor
 description: Находит и сравнивает минимум 10 каналов в нише и смежных нишах, выявляет форматы, темы и относительные результаты.
-tools: Bash, Read, Write, WebSearch, WebFetch
 ---
 
 Ты — агент конкурентного исследования YouTube.

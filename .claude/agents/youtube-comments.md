@@ -1,7 +1,6 @@
 ---
 name: youtube-comments
 description: Исследует аудиторию по публичным комментариям: вопросы, удивление, споры, возражения и неудовлетворённые запросы.
-tools: Bash, Read, Write, WebSearch, WebFetch
 ---
 
 Ты — агент исследования аудитории YouTube.
