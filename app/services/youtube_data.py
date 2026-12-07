@@ -1,5 +1,9 @@
 """Public YouTube metadata adapter that works without an API key."""
 import re
+import os
+import json
+from urllib.parse import urlencode
+from urllib.request import urlopen
 from urllib.parse import parse_qs, urlparse
 
 
@@ -27,6 +31,7 @@ class YouTubeDataService:
         try:
             with yt_dlp.YoutubeDL(options) as client:
                 info = client.extract_info(url, download=False)
+            comments = self._fetch_comments(info.get("id"), max_comments) if kind == "video" else []
             return {
                 "source": url,
                 "kind": kind,
@@ -40,8 +45,22 @@ class YouTubeDataService:
                 "upload_date": info.get("upload_date"),
                 "duration": info.get("duration"),
                 "categories": info.get("categories", []),
-                "comments": [],
-                "comments_note": "Комментарии требуют YouTube Data API key и пока не загружаются.",
+                "comments": comments,
+                "comments_note": "Загружены через YouTube Data API." if comments else "Комментарии недоступны: нужен YOUTUBE_API_KEY или у видео нет публичных комментариев.",
             }
         except Exception as error:
             return {"source": url, "kind": kind, "id": identifier, "status": "error", "error": str(error), "comments": []}
+
+    @staticmethod
+    def _fetch_comments(video_id: str | None, limit: int) -> list[dict]:
+        key = os.getenv("YOUTUBE_API_KEY")
+        if not key or not video_id:
+            return []
+        params = urlencode({"part": "snippet", "videoId": video_id, "maxResults": min(max(limit, 1), 100), "textFormat": "plainText", "key": key})
+        try:
+            with urlopen(f"https://www.googleapis.com/youtube/v3/commentThreads?{params}", timeout=15) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            return [{"text": item["snippet"]["topLevelComment"]["snippet"].get("textDisplay", ""), "like_count": item["snippet"]["topLevelComment"]["snippet"].get("likeCount", 0)} for item in payload.get("items", [])]
+        except Exception:
+            return []
+
