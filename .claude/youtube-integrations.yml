@@ -1,0 +1,59 @@
+version: 1
+policy:
+  auto_execute_external_code: false
+  use_public_data_only: true
+  require_sources: true
+  require_human_topic_choice: true
+  never_publish_or_modify_accounts: true
+sources:
+  - id: social-media-research-skills
+    repository: https://github.com/ScrapeCreators/social-media-research-skills
+    kind: agent-skills
+    route_to: [youtube-competitor, youtube-comments, youtube-trends]
+    optional_env: SCRAPECREATORS_API_KEY
+    capabilities: [outliers, transcript-intelligence, comment-mining, competitor-research, trend-discovery, audience-research]
+  - id: self-media-content-workflow
+    repository: https://github.com/yanhua1010/self-media-content-workflow
+    kind: agent-skills
+    route_to: [youtube-trends, youtube-story-architect, youtube-scriptwriter, youtube-editor]
+    capabilities: [brief, strategy, trend-radar, short-video, analytics, approval-gates]
+  - id: youtube-data-skills
+    repository: https://github.com/nikhilbhansali/youtube-data-skills
+    kind: agent-skills
+    route_to: [youtube-competitor, youtube-comments, youtube-trends, youtube-editor]
+    capabilities: [topic-research, comment-mining, trend-scanning, title-optimization, thumbnail-analysis]
+  - id: trends-mcp
+    repository: https://github.com/rugvedp/Trends-MCP
+    kind: mcp-server
+    route_to: [youtube-trends]
+    capabilities: [multi-platform-trends]
+  - id: ai-youtube-trends-researcher
+    repository: https://github.com/borjasolerme/AI-YouTube-Trends-Researcher
+    kind: reference-tool
+    route_to: [youtube-trends]
+    capabilities: [trend-ideas]
+  - id: youtube-trend-dashboard
+    repository: https://github.com/madEffort/youtube-trend-dashboard
+    kind: reference-tool
+    route_to: [youtube-trends]
+    capabilities: [snapshots, velocity, engagement, sentiment]
+  - id: youtube-trend-analyzer
+    repository: https://github.com/Sajadapp/Youtube-Trend-Analyzer
+    kind: reference-tool
+    route_to: [youtube-trends]
+    capabilities: [viral-strategies, trend-reports]
+  - id: trending-youtube-scraper
+    repository: https://github.com/mitchelljy/Trending-YouTube-Scraper
+    kind: reference-tool
+    route_to: [youtube-trends]
+    capabilities: [country-trending-videos]
+  - id: youtube-trends-spider
+    repository: https://github.com/twtrubiks/youtube-trends-spider
+    kind: reference-tool
+    route_to: [youtube-trends]
+    capabilities: [selenium-trending-videos]
+  - id: veyra
+    repository: https://github.com/eisenjimmy/Veyra
+    kind: reference-tool
+    route_to: [youtube-trends]
+    capabilities: [snapshots, velocity, acceleration, breakout-detection, keyword-diffusion]
