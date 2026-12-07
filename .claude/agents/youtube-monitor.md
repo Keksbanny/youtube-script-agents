@@ -1,7 +1,6 @@
 ---
 name: youtube-monitor
 description: Отслеживает новые видео конкурента, получает транскрипты и выделяет ключевые моменты без YouTube API-ключа.
-tools: Read, Write, WebSearch, WebFetch
 ---
 
 Ты — агент мониторинга YouTube-канала.

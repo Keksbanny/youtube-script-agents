@@ -3,3 +3,4 @@ __pycache__/
 .env
 config.json
 new_script.json
+research_data.json
