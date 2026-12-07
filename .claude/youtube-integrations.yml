@@ -9,13 +9,13 @@ sources:
   - id: youtube-intelligence-scripts
     repository: https://github.com/kamilskicki/scripts
     kind: reference-tool
-    route_to: [youtube-monitor, youtube-competitor, youtube-trends]
+    route_to: [youtube-monitor, youtube-competitor, youtube-trends, youtube-video-analyst]
     capabilities: [rss-monitoring, transcript-retrieval, key-moments, digest, retry-policy, local-state]
     status: "используются проверенные методики; внешний код не запускается автоматически"
   - id: social-media-research-skills
     repository: https://github.com/ScrapeCreators/social-media-research-skills
     kind: agent-skills
-    route_to: [youtube-competitor, youtube-comments, youtube-trends]
+    route_to: [youtube-competitor, youtube-comments, youtube-trends, youtube-video-analyst]
     optional_env: SCRAPECREATORS_API_KEY
     capabilities: [outliers, transcript-intelligence, comment-mining, competitor-research, trend-discovery, audience-research]
   - id: self-media-content-workflow
@@ -26,7 +26,7 @@ sources:
   - id: youtube-data-skills
     repository: https://github.com/nikhilbhansali/youtube-data-skills
     kind: agent-skills
-    route_to: [youtube-competitor, youtube-comments, youtube-trends, youtube-editor]
+    route_to: [youtube-competitor, youtube-comments, youtube-trends, youtube-video-analyst, youtube-editor]
     capabilities: [topic-research, comment-mining, trend-scanning, title-optimization, thumbnail-analysis]
   - id: trends-mcp
     repository: https://github.com/rugvedp/Trends-MCP
@@ -37,7 +37,7 @@ sources:
     repository: https://github.com/vid-io/vidiq-mcp
     server_url: https://mcp.vidiq.com/mcp
     kind: mcp-server
-    route_to: [youtube-competitor, youtube-comments, youtube-trends, youtube-factchecker]
+    route_to: [youtube-competitor, youtube-comments, youtube-trends, youtube-factchecker, youtube-video-analyst]
     capabilities: [channel-analytics, competitor-channels, comments, transcripts, trending-videos, keyword-research, video-stats]
     status: "подключается через .mcp.json; требуется авторизация vidIQ"
   - id: ai-youtube-trends-researcher
@@ -70,4 +70,3 @@ sources:
     kind: reference-tool
     route_to: [youtube-trends]
     capabilities: [snapshots, velocity, acceleration, breakout-detection, keyword-diffusion]
-
