@@ -27,6 +27,13 @@ sources:
     kind: mcp-server
     route_to: [youtube-trends]
     capabilities: [multi-platform-trends]
+  - id: vidiq-mcp
+    repository: https://github.com/vid-io/vidiq-mcp
+    server_url: https://mcp.vidiq.com/mcp
+    kind: mcp-server
+    route_to: [youtube-competitor, youtube-comments, youtube-trends, youtube-factchecker]
+    capabilities: [channel-analytics, competitor-channels, comments, transcripts, trending-videos, keyword-research, video-stats]
+    status: "подключается через .mcp.json; требуется авторизация vidIQ"
   - id: ai-youtube-trends-researcher
     repository: https://github.com/borjasolerme/AI-YouTube-Trends-Researcher
     kind: reference-tool
@@ -57,3 +64,4 @@ sources:
     kind: reference-tool
     route_to: [youtube-trends]
     capabilities: [snapshots, velocity, acceleration, breakout-detection, keyword-diffusion]
+
