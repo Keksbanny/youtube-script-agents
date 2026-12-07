@@ -6,7 +6,7 @@ description: Полный пайплайн анализа конкурента, 
 
 Работай как координатор Agent Team. Если Agent Teams доступны, сначала создай команду `youtube-research-team` и назначь отдельные задачи. Не выполняй весь анализ в одном контексте.
 
-Создай параллельных участников: `channel-analyst`, `video-analyst`, `comments-analyst`, `trend-analyst`, `strategy-analyst` и `fact-checker`. Они используют vidIQ MCP, подключённые skills и справочные модели из реестра интеграций.
+Создай параллельных участников: `channel-analyst`, `video-analyst`, `comments-analyst`, `trend-analyst`, `strategy-analyst`, `fact-checker` и `youtube-monitor`. Они используют vidIQ MCP, подключённые skills и справочные модели из реестра интеграций.
 
 Каждый участник обязан записать статус в `reports/team-status.md`, сохранить отчёт в `reports/`, указать инструменты и источники, не запускать публикацию или изменение аккаунтов и передать координатору резюме с ограничениями.
 
